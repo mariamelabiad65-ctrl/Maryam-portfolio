@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mariam Elabyad — IT Student & Data Enthusiast</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fira+Code:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+  --bg: #08090f;
+  --surface: #0e1018;
+  --surface2: #141620;
+  --accent: #818cf8;
+  --accent2: #a5b4fc;
+  --accent3: #c7d2fe;
+  --glow: rgba(129,140,248,0.2);
+  --text: #e8eaf6;
+  --muted: #5a6080;
+  --border: rgba(129,140,248,0.18);
+  --border2: rgba(129,140,248,0.08);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 400;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 20% 10%, rgba(129,140,248,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 80%, rgba(129,140,248,0.04) 0%, transparent 60%);
+  pointer-events: none; z-index: 0;
+}
+
+body::after {
+  content: '';
+  position: fixed; inset: 0;
+  background-image:
+    linear-gradient(rgba(129,140,248,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(129,140,248,0.02) 1px, transparent 1px);
+  background-size: 44px 44px;
+  pointer-events: none; z-index: 0;
+}
+
+.reveal { opacity: 1; transform: translateY(0); transition: opacity 0.65s ease, transform 0.65s ease; }
+.reveal.hidden { opacity: 0; transform: translateY(32px); }
+.reveal.hidden.visible { opacity: 1; transform: translateY(0); }
+.d1 { transition-delay: 0.1s; } .d2 { transition-delay: 0.2s; }
+.d3 { transition-delay: 0.3s; } .d4 { transition-delay: 0.4s; }
+
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.2rem 6%;
+  backdrop-filter: blur(24px);
+  background: rgba(8,9,15,0.88);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo { font-family: 'Fira Code', monospace; font-size: 0.8rem; color: var(--accent); letter-spacing: 0.06em; }
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a {
+  font-family: 'Fira Code', monospace; font-size: 0.68rem; color: var(--muted);
+  text-decoration: none; letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--accent2); }
+
+.hero {
+  min-height: 100vh; display: flex; align-items: center;
+  padding: 0 6%; position: relative; z-index: 1; gap: 5rem;
+}
+.hero-left { flex: 1; max-width: 620px; }
+.hero-right { flex: 0 0 280px; display: flex; flex-direction: column; gap: 1rem; }
+
+.hero-tag {
+  font-family: 'Fira Code', monospace; font-size: 0.7rem;
+  color: var(--accent); letter-spacing: 0.2em; text-transform: uppercase;
+  margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.8rem;
+  opacity: 0; animation: fadeUp 0.7s ease forwards 0.1s;
+}
+.hero-tag::before { content: ''; display: block; width: 24px; height: 1px; background: var(--accent); }
+
+.hero-name {
+  font-size: clamp(2.8rem, 6.5vw, 5.2rem); font-weight: 800;
+  line-height: 1.03; letter-spacing: -0.03em; margin-bottom: 1.2rem;
+  opacity: 0; animation: fadeUp 0.7s ease forwards 0.25s;
+}
+.hero-name .line2 { color: var(--accent2); }
+
+.hero-role {
+  font-family: 'Fira Code', monospace; font-size: 0.85rem;
+  color: var(--muted); margin-bottom: 1.5rem;
+  opacity: 0; animation: fadeUp 0.7s ease forwards 0.4s;
+}
+.hero-role span { color: var(--accent3); }
+
+.hero-desc {
+  font-size: 0.97rem; color: var(--muted); line-height: 1.9;
+  margin-bottom: 2.5rem; max-width: 500px;
+  opacity: 0; animation: fadeUp 0.7s ease forwards 0.55s;
+}
+
+.hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; opacity: 0; animation: fadeUp 0.7s ease forwards 0.7s; }
+
+.stat-card {
+  background: var(--surface); border: 1px solid var(--border2); border-radius: 12px;
+  padding: 1.4rem 1.6rem; position: relative; overflow: hidden;
+  opacity: 0; animation: fadeLeft 0.8s ease forwards;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.stat-card:hover { transform: translateY(-3px); box-shadow: 0 10px 36px var(--glow); }
+.stat-card::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--accent), transparent); opacity: 0.6;
+}
+.stat-card:nth-child(1) { animation-delay: 0.5s; }
+.stat-card:nth-child(2) { animation-delay: 0.65s; }
+.stat-card:nth-child(3) { animation-delay: 0.8s; }
+.stat-num { font-size: 2rem; font-weight: 800; color: var(--accent2); line-height: 1; }
+.stat-label { font-family: 'Fira Code', monospace; font-size: 0.6rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.12em; margin-top: 0.4rem; }
+
+@keyframes fadeUp { from { opacity:0; transform:translateY(26px); } to { opacity:1; transform:translateY(0); } }
+@keyframes fadeLeft { from { opacity:0; transform:translateX(26px); } to { opacity:1; transform:translateX(0); } }
+
+.btn-primary {
+  padding: 0.82rem 2rem; background: var(--accent); color: #08090f;
+  border: none; border-radius: 8px;
+  font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.82rem; font-weight: 700;
+  text-decoration: none; cursor: pointer; transition: all 0.25s;
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  box-shadow: 0 4px 20px var(--glow);
+}
+.btn-primary:hover { background: var(--accent2); transform: translateY(-2px); box-shadow: 0 8px 32px rgba(129,140,248,0.4); }
+.btn-outline {
+  padding: 0.82rem 2rem; background: transparent; color: var(--text);
+  border: 1px solid var(--border); border-radius: 8px;
+  font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.82rem; font-weight: 600;
+  text-decoration: none; cursor: pointer; transition: all 0.2s;
+}
+.btn-outline:hover { border-color: var(--accent); color: var(--accent2); transform: translateY(-2px); }
+
+section { padding: 7rem 6%; position: relative; z-index: 1; }
+.section-label {
+  font-family: 'Fira Code', monospace; font-size: 0.67rem;
+  color: var(--accent); text-transform: uppercase; letter-spacing: 0.22em;
+  margin-bottom: 0.7rem; display: flex; align-items: center; gap: 0.7rem;
+}
+.section-label::before { content: ''; display: block; width: 18px; height: 1px; background: var(--accent); }
+.section-title { font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 800; letter-spacing: -0.03em; margin-bottom: 3.5rem; line-height: 1.1; }
+.divider { height: 1px; background: linear-gradient(90deg, transparent, var(--border), transparent); margin: 0 6%; }
+
+/* About */
+.about-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 5rem; align-items: start; }
+.about-bio { font-size: 0.95rem; color: var(--muted); line-height: 2; }
+.about-bio p + p { margin-top: 1.2rem; }
+.about-bio strong { color: var(--text); font-weight: 600; }
+.about-details { display: flex; flex-direction: column; gap: 0.9rem; }
+.detail-row {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 1rem 1.2rem;
+  background: var(--surface); border: 1px solid var(--border2); border-radius: 10px;
+  text-decoration: none; color: var(--text); transition: all 0.2s;
+}
+.detail-row:hover { border-color: var(--border); transform: translateX(4px); }
+.detail-icon { color: var(--accent); font-size: 0.85rem; width: 16px; flex-shrink: 0; }
+.detail-text { font-size: 0.88rem; }
+.detail-sub { font-family: 'Fira Code', monospace; font-size: 0.62rem; color: var(--muted); margin-top: 0.1rem; }
+
+/* Skills */
+.skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+.skill-card {
+  background: var(--surface); border: 1px solid var(--border2); border-radius: 14px;
+  padding: 1.8rem; transition: all 0.25s;
+}
+.skill-card:hover { border-color: var(--border); transform: translateY(-4px); box-shadow: 0 12px 40px var(--glow); }
+.skill-card-icon { font-size: 1.3rem; color: var(--accent2); margin-bottom: 1rem; }
+.skill-card-title { font-size: 0.95rem; font-weight: 700; margin-bottom: 1rem; }
+.skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.skill-tag {
+  font-family: 'Fira Code', monospace; font-size: 0.63rem;
+  background: rgba(129,140,248,0.08); color: var(--accent2);
+  padding: 0.28rem 0.65rem; border-radius: 4px; border: 1px solid rgba(129,140,248,0.18);
+}
+
+/* Experience */
+.exp-timeline { position: relative; padding-left: 2rem; }
+.exp-timeline::before {
+  content: ''; position: absolute; left: 0; top: 8px; bottom: 8px;
+  width: 1px; background: linear-gradient(to bottom, var(--accent), transparent);
+}
+.exp-entry { position: relative; padding: 0 0 3rem 2rem; }
+.exp-entry::before {
+  content: ''; position: absolute; left: -2rem; top: 8px;
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--accent); box-shadow: 0 0 12px var(--glow);
+  transform: translateX(-3.5px);
+}
+.exp-entry:last-child { padding-bottom: 0; }
+.exp-date { font-family: 'Fira Code', monospace; font-size: 0.68rem; color: var(--accent); letter-spacing: 0.08em; margin-bottom: 0.5rem; }
+.exp-role { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.25rem; }
+.exp-company { font-family: 'Fira Code', monospace; font-size: 0.73rem; color: var(--accent2); margin-bottom: 1rem; }
+.exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+.exp-bullets li { font-size: 0.87rem; color: var(--muted); display: flex; gap: 0.8rem; line-height: 1.7; }
+.exp-bullets li::before { content: '▸'; color: var(--accent); flex-shrink: 0; }
+
+/* Education */
+.edu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.4rem; }
+.edu-card {
+  background: var(--surface); border: 1px solid var(--border2); border-radius: 14px;
+  padding: 2rem; transition: all 0.25s; position: relative; overflow: hidden;
+}
+.edu-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--accent), transparent); opacity: 0; transition: opacity 0.3s;
+}
+.edu-card:hover { border-color: var(--border); transform: translateY(-4px); box-shadow: 0 14px 44px var(--glow); }
+.edu-card:hover::before { opacity: 1; }
+.edu-year { font-family: 'Fira Code', monospace; font-size: 0.65rem; color: var(--accent); letter-spacing: 0.1em; margin-bottom: 0.8rem; }
+.edu-degree { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.5rem; line-height: 1.4; }
+.edu-school { font-family: 'Fira Code', monospace; font-size: 0.7rem; color: var(--accent2); }
+
+/* Services */
+.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+.service-card {
+  background: var(--surface); border: 1px solid var(--border2); border-radius: 14px;
+  padding: 2rem; transition: all 0.25s; position: relative; overflow: hidden;
+}
+.service-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--accent), transparent); opacity: 0; transition: opacity 0.3s;
+}
+.service-card:hover { border-color: var(--border); transform: translateY(-4px); box-shadow: 0 12px 40px var(--glow); }
+.service-card:hover::before { opacity: 1; }
+.service-icon { font-size: 1.4rem; color: var(--accent2); margin-bottom: 1rem; }
+.service-title { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.6rem; }
+.service-desc { font-size: 0.84rem; color: var(--muted); line-height: 1.7; }
+
+/* Achievements */
+.achieve-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.4rem; }
+.achieve-card {
+  background: var(--surface); border: 1px solid var(--border2); border-radius: 14px;
+  padding: 2rem; display: flex; gap: 1.2rem; align-items: flex-start; transition: all 0.25s;
+}
+.achieve-card:hover { border-color: var(--border); transform: translateY(-3px); box-shadow: 0 10px 36px var(--glow); }
+.achieve-icon { color: var(--accent); font-size: 1.1rem; margin-top: 0.2rem; flex-shrink: 0; }
+.achieve-title { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.4rem; }
+.achieve-desc { font-size: 0.84rem; color: var(--muted); line-height: 1.7; }
+
+/* Contact */
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+.contact-lead { font-size: 0.97rem; color: var(--muted); line-height: 1.9; margin-bottom: 2rem; }
+.contact-items { display: flex; flex-direction: column; gap: 0.9rem; }
+.contact-item {
+  display: flex; align-items: center; gap: 1.2rem;
+  padding: 1rem 1.3rem;
+  background: var(--surface); border: 1px solid var(--border2); border-radius: 10px;
+  text-decoration: none; color: var(--text); transition: all 0.2s;
+}
+.contact-item:hover { border-color: var(--accent); color: var(--accent2); transform: translateX(4px); }
+.contact-item i { color: var(--accent); width: 16px; font-size: 0.9rem; }
+.contact-item-label { font-family: 'Fira Code', monospace; font-size: 0.6rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+.contact-item-text { font-size: 0.88rem; margin-top: 0.1rem; }
+.contact-cta {
+  background: linear-gradient(135deg, var(--surface) 0%, var(--surface2) 100%);
+  border: 1px solid var(--border); border-radius: 16px; padding: 3rem; text-align: center;
+}
+.contact-cta h3 { font-size: 1.5rem; font-weight: 800; margin-bottom: 0.8rem; }
+.contact-cta p { color: var(--muted); font-size: 0.9rem; margin-bottom: 2rem; line-height: 1.75; }
+
+footer {
+  padding: 2rem 6%; border-top: 1px solid var(--border2);
+  display: flex; justify-content: space-between; align-items: center;
+  position: relative; z-index: 1; flex-wrap: wrap; gap: 1rem;
+}
+.footer-copy { font-family: 'Fira Code', monospace; font-size: 0.66rem; color: var(--muted); }
+.footer-social { display: flex; gap: 1.2rem; }
+.footer-social a { color: var(--muted); font-size: 0.9rem; transition: color 0.2s; text-decoration: none; }
+.footer-social a:hover { color: var(--accent2); }
+
+/* Responsive */
+@media (max-width: 960px) {
+  .hero { flex-direction: column; padding-top: 7rem; gap: 3rem; min-height: auto; }
+  .hero-right { flex-direction: row; width: 100%; }
+  .stat-card { flex: 1; }
+  .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .skills-grid { grid-template-columns: 1fr 1fr; }
+  .services-grid { grid-template-columns: 1fr 1fr; }
+  .edu-grid { grid-template-columns: 1fr; }
+  .achieve-grid { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+  section { padding: 5rem 5%; }
+}
+@media (max-width: 600px) {
+  .skills-grid { grid-template-columns: 1fr; }
+  .services-grid { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+  .hero-right { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">mariam.elabyad</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">IT Student · Data Enthusiast · Problem Solver</div>
+    <h1 class="hero-name">Mariam<br><span class="line2">Elabyad</span></h1>
+    <p class="hero-role">
+      <span>Faculty of Specific Education</span> &nbsp;·&nbsp; Information Technology
+    </p>
+    <p class="hero-desc">
+      A motivated IT student with a passion for data and information systems.
+      Continuously building academic and practical skills to forge a strong career
+      in technology — one step at a time.
+    </p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn-primary"><i class="fas fa-paper-plane"></i> Get In Touch</a>
+      <a href="#skills" class="btn-outline">View My Skills</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="stat-card">
+      <div class="stat-num">IT</div>
+      <div class="stat-label">Major — Credit Hours</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">6+</div>
+      <div class="stat-label">Core Skills</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">∞</div>
+      <div class="stat-label">Eagerness to Learn</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="about">
+  <div class="section-label">01 — About</div>
+  <h2 class="section-title">Who I Am</h2>
+  <div class="about-grid">
+    <div class="about-bio reveal">
+      <p>I'm a student at the <strong>Faculty of Specific Education, majoring in Information Technology</strong> (Credit Hours System). I'm passionate about the tech field — especially data and information systems — and I believe that every day is an opportunity to learn something new.</p>
+      <p>I'm motivated to develop both my academic knowledge and hands-on capabilities. Through my coursework and self-directed learning, I'm actively working toward building a solid foundation for a meaningful career in IT and data-related work.</p>
+      <p>I value <strong>communication, adaptability, and continuous growth</strong>. I'm open to internships, collaborations, and opportunities that help me bridge the gap between study and the real world.</p>
+    </div>
+    <div class="about-details reveal d2">
+      <a href="tel:01116913443" class="detail-row">
+        <div class="detail-icon"><i class="fas fa-phone"></i></div>
+        <div>
+          <div class="detail-text">011 169 13443</div>
+          <div class="detail-sub">Phone / WhatsApp</div>
+        </div>
+      </a>
+      <a href="mailto:maryamelabyad2019@gmail.com" class="detail-row">
+        <div class="detail-icon"><i class="fas fa-envelope"></i></div>
+        <div>
+          <div class="detail-text">maryamelabyad2019@gmail.com</div>
+          <div class="detail-sub">Primary Email</div>
+        </div>
+      </a>
+      <div class="detail-row">
+        <div class="detail-icon"><i class="fas fa-map-marker-alt"></i></div>
+        <div>
+          <div class="detail-text">Qalyubia, Khanka, Egypt</div>
+          <div class="detail-sub">Open to Remote Opportunities</div>
+        </div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-icon"><i class="fas fa-graduation-cap"></i></div>
+        <div>
+          <div class="detail-text">Faculty of Specific Education</div>
+          <div class="detail-sub">Information Technology — Credit Hours</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="skills">
+  <div class="section-label">02 — Skills</div>
+  <h2 class="section-title">What I Bring</h2>
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <div class="skill-card-icon"><i class="fas fa-laptop"></i></div>
+      <div class="skill-card-title">Computer Skills</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Microsoft Word</span>
+        <span class="skill-tag">Microsoft Excel</span>
+        <span class="skill-tag">PowerPoint</span>
+        <span class="skill-tag">Data Entry</span>
+      </div>
+    </div>
+    <div class="skill-card reveal d2">
+      <div class="skill-card-icon"><i class="fas fa-brain"></i></div>
+      <div class="skill-card-title">Analytical Thinking</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Problem-Solving</span>
+        <span class="skill-tag">Fast Learning</span>
+        <span class="skill-tag">Time Management</span>
+        <span class="skill-tag">Data Analysis (Intro)</span>
+      </div>
+    </div>
+    <div class="skill-card reveal d3">
+      <div class="skill-card-icon"><i class="fas fa-users"></i></div>
+      <div class="skill-card-title">Soft Skills</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Communication</span>
+        <span class="skill-tag">Teamwork</span>
+        <span class="skill-tag">Adaptability</span>
+        <span class="skill-tag">Attention to Detail</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="education">
+  <div class="section-label">03 — Education</div>
+  <h2 class="section-title">Academic Background</h2>
+  <div class="edu-grid">
+    <div class="edu-card reveal">
+      <div class="edu-year">Current · Ongoing</div>
+      <div class="edu-degree">Bachelor's — Information Technology (Credit Hours System)</div>
+      <div class="edu-school">Faculty of Specific Education</div>
+    </div>
+    <div class="edu-card reveal d2">
+      <div class="edu-year">Self-Learning · In Progress</div>
+      <div class="edu-degree">Introductory Data Analysis</div>
+      <div class="edu-school">Online / Self-Directed Learning</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="experience">
+  <div class="section-label">04 — Experience</div>
+  <h2 class="section-title">My Journey So Far</h2>
+  <div class="exp-timeline">
+    <div class="exp-entry reveal">
+      <div class="exp-date">Ongoing · Academic & Self-Directed</div>
+      <div class="exp-role">IT Student & Independent Learner</div>
+      <div class="exp-company">Faculty of Specific Education · Egypt</div>
+      <ul class="exp-bullets">
+        <li>Building technical knowledge through coursework in information systems and computer fundamentals.</li>
+        <li>Completing introductory data analysis training to begin exploring the data field independently.</li>
+        <li>Developing practical skills in Microsoft Office and basic computer operations through hands-on use.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="services">
+  <div class="section-label">05 — Services</div>
+  <h2 class="section-title">What I Can Help With</h2>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon"><i class="fas fa-keyboard"></i></div>
+      <div class="service-title">Data Entry</div>
+      <div class="service-desc">Accurate and organized data entry support across spreadsheets, forms, and digital documents.</div>
+    </div>
+    <div class="service-card reveal d2">
+      <div class="service-icon"><i class="fas fa-file-excel"></i></div>
+      <div class="service-title">Microsoft Office Tasks</div>
+      <div class="service-desc">Assistance with Word documents, Excel spreadsheets, and PowerPoint presentations for academic or professional needs.</div>
+    </div>
+    <div class="service-card reveal d3">
+      <div class="service-icon"><i class="fas fa-desktop"></i></div>
+      <div class="service-title">Basic Computer Tasks</div>
+      <div class="service-desc">Support with general computer-related tasks including file management, formatting, and digital organization.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="achievements">
+  <div class="section-label">06 — Achievements</div>
+  <h2 class="section-title">Milestones & Progress</h2>
+  <div class="achieve-grid">
+    <div class="achieve-card reveal">
+      <div class="achieve-icon"><i class="fas fa-chart-bar"></i></div>
+      <div>
+        <div class="achieve-title">Introductory Data Analysis Training</div>
+        <div class="achieve-desc">Began self-directed study in data analysis, building foundational knowledge in how data is collected, organized, and interpreted.</div>
+      </div>
+    </div>
+    <div class="achieve-card reveal d2">
+      <div class="achieve-icon"><i class="fas fa-university"></i></div>
+      <div>
+        <div class="achieve-title">Academic Coursework in IT</div>
+        <div class="achieve-desc">Active participation in IT curriculum projects and coursework, applying theoretical knowledge to real academic tasks.</div>
+      </div>
+    </div>
+    <div class="achieve-card reveal d3">
+      <div class="achieve-icon"><i class="fas fa-rocket"></i></div>
+      <div>
+        <div class="achieve-title">Committed to Skill Building</div>
+        <div class="achieve-desc">Consistently working on developing both technical and soft skills outside the classroom through self-learning and practice.</div>
+      </div>
+    </div>
+    <div class="achieve-card reveal d4">
+      <div class="achieve-icon"><i class="fas fa-handshake"></i></div>
+      <div>
+        <div class="achieve-title">Open to Opportunities</div>
+        <div class="achieve-desc">Actively seeking internships and collaborations in IT and data fields to gain practical experience early in my career.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="contact">
+  <div class="section-label">07 — Contact</div>
+  <h2 class="section-title">Let's Connect</h2>
+  <div class="contact-grid">
+    <div>
+      <p class="contact-lead reveal">I'm open to internships, collaborations, and entry-level opportunities in Information Technology and data-related work. Whether you have a task, a project, or just want to connect — I'd love to hear from you.</p>
+      <div class="contact-items">
+        <a href="tel:01116913443" class="contact-item reveal d1">
+          <i class="fas fa-phone"></i>
+          <div>
+            <div class="contact-item-label">Phone</div>
+            <div class="contact-item-text">011 169 13443</div>
+          </div>
+        </a>
+        <a href="mailto:maryamelabyad2019@gmail.com" class="contact-item reveal d2">
+          <i class="fas fa-envelope"></i>
+          <div>
+            <div class="contact-item-label">Email</div>
+            <div class="contact-item-text">maryamelabyad2019@gmail.com</div>
+          </div>
+        </a>
+        <div class="contact-item reveal d3">
+          <i class="fas fa-map-marker-alt"></i>
+          <div>
+            <div class="contact-item-label">Location</div>
+            <div class="contact-item-text">Qalyubia, Khanka, Egypt</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-cta reveal d2">
+      <h3>Ready to work together?</h3>
+      <p>Whether it's data entry, Office tasks, academic collaboration, or an internship opportunity — I'm eager to contribute and grow.</p>
+      <a href="mailto:maryamelabyad2019@gmail.com" class="btn-primary">
+        <i class="fas fa-paper-plane"></i> Send Me an Email
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="footer-copy">© 2025 Mariam Elabyad · IT Student & Data Enthusiast</p>
+  <div class="footer-social">
+    <a href="mailto:maryamelabyad2019@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+    <a href="tel:01116913443" title="Phone"><i class="fas fa-phone"></i></a>
+  </div>
+</footer>
+
+<script>
+setTimeout(() => {
+  const els = document.querySelectorAll('.reveal');
+  els.forEach(el => el.classList.add('hidden'));
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(el => obs.observe(el));
+}, 80);
+
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+sections.forEach(s => {
+  new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navLinks.forEach(a => a.style.color = '');
+        const active = document.querySelector('.nav-links a[href="#' + e.target.id + '"]');
+        if (active) active.style.color = 'var(--accent2)';
+      }
+    });
+  }, { threshold: 0.4 }).observe(s);
+});
+</script>
+</body>
+</html>
